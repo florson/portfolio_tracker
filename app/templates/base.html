@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ app_name }}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              mono: ["IBM Plex Mono", "ui-monospace", "SFMono-Regular", "monospace"]
+            },
+            colors: {
+              panel: "#0f172a",
+              ink: "#d1fae5",
+              accent: "#22c55e",
+              warn: "#f59e0b"
+            }
+          }
+        }
+      }
+    </script>
+    <script src="https://unpkg.com/htmx.org@1.9.12"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/app.css">
+  </head>
+  <body class="min-h-screen bg-slate-950 text-ink font-mono">
+    <div class="shell-grid min-h-screen">
+      <header class="border-b border-emerald-950 bg-slate-950/90 backdrop-blur">
+        <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
+          <div>
+            <p class="text-xs uppercase tracking-[0.3em] text-emerald-700">Local First</p>
+            <h1 class="text-lg font-semibold text-emerald-300">{{ app_name }}</h1>
+          </div>
+          <div class="text-right text-xs text-emerald-600">
+            <p>Base Currency</p>
+            <p class="text-sm text-emerald-300">{{ base_currency }}</p>
+          </div>
+        </div>
+      </header>
+      <main class="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+        {% block content %}{% endblock %}
+      </main>
+    </div>
+  </body>
+</html>
+

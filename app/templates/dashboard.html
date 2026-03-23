@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="space-y-6">
+  <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+    {% for kpi in kpis %}
+    <article class="terminal-card">
+      <p class="terminal-label">{{ kpi.label }}</p>
+      <p class="mt-3 text-2xl font-semibold text-emerald-300">{{ kpi.value }}</p>
+    </article>
+    {% endfor %}
+  </div>
+
+  <div class="grid gap-6 lg:grid-cols-[2fr_1fr]">
+    <article class="terminal-card">
+      <div class="mb-4 flex items-center justify-between">
+        <div>
+          <p class="terminal-label">Portfolio Value History</p>
+          <h2 class="text-sm text-emerald-300">Snapshot chart placeholder</h2>
+        </div>
+      </div>
+      <canvas id="value-history-chart" height="120"></canvas>
+    </article>
+
+    <article class="terminal-card">
+      <p class="terminal-label">Allocation</p>
+      <h2 class="mb-4 text-sm text-emerald-300">Composition chart placeholder</h2>
+      <canvas id="allocation-chart" height="220"></canvas>
+    </article>
+  </div>
+
+  <div class="grid gap-6 lg:grid-cols-[1.25fr_1fr]">
+    <article class="terminal-card overflow-hidden">
+      <div class="mb-4 flex items-center justify-between">
+        <div>
+          <p class="terminal-label">Positions</p>
+          <h2 class="text-sm text-emerald-300">No positions yet</h2>
+        </div>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="terminal-table">
+          <thead>
+            <tr>
+              <th>Symbol</th>
+              <th>Quantity</th>
+              <th>Cost Basis</th>
+              <th>Market Value</th>
+              <th>Unrealized P/L</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td colspan="5" class="py-8 text-center text-sm text-emerald-700">
+                Position data will appear here after the trade flow is implemented.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+
+    <article class="terminal-card">
+      <p class="terminal-label">Recent Activity</p>
+      <div class="mt-4 space-y-4">
+        <div class="rounded border border-emerald-950 bg-slate-900/70 p-3">
+          <p class="text-sm text-emerald-300">No transactions yet</p>
+          <p class="mt-1 text-xs text-emerald-700">Trades and cash flow events will populate this timeline.</p>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <article class="terminal-card overflow-hidden">
+    <div class="mb-4 flex items-center justify-between">
+      <div>
+        <p class="terminal-label">Transactions</p>
+        <h2 class="text-sm text-emerald-300">Manual entries will land here</h2>
+      </div>
+    </div>
+    <div class="overflow-x-auto">
+      <table class="terminal-table">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Type</th>
+            <th>Symbol</th>
+            <th>Quantity</th>
+            <th>Price</th>
+            <th>Currency</th>
+            <th>Fee</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td colspan="7" class="py-8 text-center text-sm text-emerald-700">
+              Transaction CRUD is planned for the next vertical slice.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </article>
+</section>
+<script src="/static/js/charts.js"></script>
+{% endblock %}
+
