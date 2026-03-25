@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="space-y-6">
+  <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+    <div>
+      <p class="terminal-label">Cash Flows</p>
+      <h2 class="mt-2 text-xl text-emerald-300">Manual cash ledger</h2>
+      <p class="mt-2 text-sm terminal-muted">Deposits and withdrawals are tracked separately from trades.</p>
+    </div>
+    <a href="/cash-flows/new" class="terminal-button">New cash flow</a>
+  </div>
+
+  <article class="terminal-card overflow-hidden">
+    <div class="overflow-x-auto">
+      <table class="terminal-table">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Type</th>
+            <th>Amount</th>
+            <th>Currency</th>
+            <th>Note</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% if cash_flows %}
+            {% for cash_flow in cash_flows %}
+            <tr>
+              <td>{{ cash_flow.flow_date }}</td>
+              <td>{{ cash_flow.flow_type.value }}</td>
+              <td>{{ cash_flow.amount }}</td>
+              <td>{{ cash_flow.currency }}</td>
+              <td>{{ cash_flow.note or "" }}</td>
+              <td>
+                <div class="flex gap-2">
+                  <a href="/cash-flows/{{ cash_flow.id }}/edit" class="terminal-button terminal-button-secondary">Edit</a>
+                  <form method="post" action="/cash-flows/{{ cash_flow.id }}/delete">
+                    <button type="submit" class="terminal-button terminal-button-danger">Delete</button>
+                  </form>
+                </div>
+              </td>
+            </tr>
+            {% endfor %}
+          {% else %}
+            <tr>
+              <td colspan="6" class="py-8 text-center text-sm terminal-muted">No cash flow entries recorded yet.</td>
+            </tr>
+          {% endif %}
+        </tbody>
+      </table>
+    </div>
+  </article>
+</section>
+{% endblock %}
+

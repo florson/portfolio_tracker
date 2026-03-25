@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="space-y-6">
+  <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+    <div>
+      <p class="terminal-label">Trades</p>
+      <h2 class="mt-2 text-xl text-emerald-300">Manual trade ledger</h2>
+      <p class="mt-2 text-sm terminal-muted">Single-user, local-first trade entry for stocks and ETFs.</p>
+    </div>
+    <a href="/trades/new" class="terminal-button">New trade</a>
+  </div>
+
+  {% if errors.non_field %}
+  <article class="terminal-card border-amber-800 bg-amber-950/20">
+    <p class="terminal-label text-amber-400">Validation</p>
+    <p class="mt-2 text-sm text-amber-200">{{ errors.non_field }}</p>
+  </article>
+  {% endif %}
+
+  <article class="terminal-card overflow-hidden">
+    <div class="overflow-x-auto">
+      <table class="terminal-table">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Symbol</th>
+            <th>Type</th>
+            <th>Operation</th>
+            <th>Quantity</th>
+            <th>Unit Price</th>
+            <th>Fee</th>
+            <th>Currency</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% if trades %}
+            {% for trade in trades %}
+            <tr>
+              <td>{{ trade.trade_date }}</td>
+              <td>
+                <div class="font-semibold text-emerald-300">{{ trade.instrument.symbol }}</div>
+                {% if trade.instrument.name %}
+                <div class="text-xs terminal-muted">{{ trade.instrument.name }}</div>
+                {% endif %}
+              </td>
+              <td>{{ trade.instrument.asset_type.value }}</td>
+              <td>{{ trade.operation.value }}</td>
+              <td>{{ trade.quantity }}</td>
+              <td>{{ trade.unit_price }}</td>
+              <td>{{ trade.fee }}</td>
+              <td>{{ trade.trade_currency }}</td>
+              <td>
+                <div class="flex gap-2">
+                  <a href="/trades/{{ trade.id }}/edit" class="terminal-button terminal-button-secondary">Edit</a>
+                  <form method="post" action="/trades/{{ trade.id }}/delete">
+                    <button type="submit" class="terminal-button terminal-button-danger">Delete</button>
+                  </form>
+                </div>
+              </td>
+            </tr>
+            {% endfor %}
+          {% else %}
+            <tr>
+              <td colspan="9" class="py-8 text-center text-sm terminal-muted">No trades recorded yet.</td>
+            </tr>
+          {% endif %}
+        </tbody>
+      </table>
+    </div>
+  </article>
+</section>
+{% endblock %}

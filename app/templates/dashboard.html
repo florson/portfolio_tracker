@@ -2,6 +2,24 @@
 
 {% block content %}
 <section class="space-y-6">
+  <div class="grid gap-4 lg:grid-cols-2">
+    <article class="terminal-card">
+      <p class="terminal-label">Trades</p>
+      <h2 class="mt-2 text-lg text-emerald-300">Manual stock and ETF entries</h2>
+      <p class="mt-2 text-sm text-emerald-700">Create, edit, and delete transactions from a simple server-rendered flow.</p>
+      <div class="mt-4">
+        <a href="/trades" class="terminal-button">Open trade ledger</a>
+      </div>
+    </article>
+    <article class="terminal-card">
+      <p class="terminal-label">Cash Flow</p>
+      <h2 class="mt-2 text-lg text-emerald-300">Deposits and withdrawals</h2>
+      <p class="mt-2 text-sm text-emerald-700">Track cash movements separately from trades before portfolio calculations are added.</p>
+      <div class="mt-4">
+        <a href="/cash-flows" class="terminal-button">Open cash ledger</a>
+      </div>
+    </article>
+  </div>
   <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
     {% for kpi in kpis %}
     <article class="terminal-card">
@@ -103,4 +121,3 @@
 </section>
 <script src="/static/js/charts.js"></script>
 {% endblock %}
-

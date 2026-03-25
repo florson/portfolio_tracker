@@ -37,9 +37,16 @@
             <p class="text-xs uppercase tracking-[0.3em] text-emerald-700">Local First</p>
             <h1 class="text-lg font-semibold text-emerald-300">{{ app_name }}</h1>
           </div>
-          <div class="text-right text-xs text-emerald-600">
-            <p>Base Currency</p>
-            <p class="text-sm text-emerald-300">{{ base_currency }}</p>
+          <div class="flex items-center gap-6">
+            <nav class="flex gap-2 text-xs uppercase tracking-[0.2em] text-emerald-600">
+              <a class="terminal-nav-link" href="/">Dashboard</a>
+              <a class="terminal-nav-link" href="/trades">Trades</a>
+              <a class="terminal-nav-link" href="/cash-flows">Cash Flow</a>
+            </nav>
+            <div class="text-right text-xs text-emerald-600">
+              <p>Base Currency</p>
+              <p class="text-sm text-emerald-300">{{ base_currency }}</p>
+            </div>
           </div>
         </div>
       </header>
@@ -49,4 +56,3 @@
     </div>
   </body>
 </html>
-

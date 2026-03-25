@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="grid gap-6 xl:grid-cols-[0.95fr_1.35fr]">
+  <article class="terminal-card">
+    <p class="terminal-label">Cash Flow Form</p>
+    <h2 class="mt-2 text-xl text-emerald-300">{{ page_title }}</h2>
+    <p class="mt-2 text-sm terminal-muted">Use deposits and withdrawals only. Amounts must be positive.</p>
+
+    <form method="post" action="{% if editing_cash_flow %}/cash-flows/{{ editing_cash_flow.id }}{% else %}/cash-flows{% endif %}" class="mt-6 terminal-form-grid">
+      <div class="grid gap-4 sm:grid-cols-2">
+        <div class="terminal-field">
+          <label for="flow_date">Date</label>
+          <input id="flow_date" name="flow_date" type="date" value="{{ form.flow_date }}" class="terminal-input">
+          {% if errors.flow_date %}<p class="terminal-error">{{ errors.flow_date }}</p>{% endif %}
+        </div>
+        <div class="terminal-field">
+          <label for="flow_type">Type</label>
+          <select id="flow_type" name="flow_type" class="terminal-select">
+            {% for flow_type in cash_flow_types %}
+            <option value="{{ flow_type }}" {% if form.flow_type == flow_type %}selected{% endif %}>{{ flow_type }}</option>
+            {% endfor %}
+          </select>
+          {% if errors.flow_type %}<p class="terminal-error">{{ errors.flow_type }}</p>{% endif %}
+        </div>
+      </div>
+
+      <div class="grid gap-4 sm:grid-cols-2">
+        <div class="terminal-field">
+          <label for="amount">Amount</label>
+          <input id="amount" name="amount" type="number" step="0.000001" min="0.000001" value="{{ form.amount }}" class="terminal-input" placeholder="1000">
+          {% if errors.amount %}<p class="terminal-error">{{ errors.amount }}</p>{% endif %}
+        </div>
+        <div class="terminal-field">
+          <label for="currency">Currency</label>
+          <input id="currency" name="currency" type="text" maxlength="3" value="{{ form.currency }}" class="terminal-input" placeholder="USD">
+          {% if errors.currency %}<p class="terminal-error">{{ errors.currency }}</p>{% endif %}
+        </div>
+      </div>
+
+      <div class="terminal-field">
+        <label for="note">Note</label>
+        <textarea id="note" name="note" class="terminal-textarea" placeholder="Optional note">{{ form.note }}</textarea>
+      </div>
+
+      <div class="flex flex-wrap gap-3">
+        <button type="submit" class="terminal-button">{% if editing_cash_flow %}Save changes{% else %}Create cash flow{% endif %}</button>
+        <a href="/cash-flows" class="terminal-button terminal-button-secondary">Back to cash flows</a>
+      </div>
+    </form>
+  </article>
+
+  <article class="terminal-card overflow-hidden">
+    <div class="mb-4">
+      <p class="terminal-label">Recent Cash Flows</p>
+      <h2 class="text-sm text-emerald-300">Existing entries</h2>
+    </div>
+    <div class="overflow-x-auto">
+      <table class="terminal-table">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Type</th>
+            <th>Amount</th>
+            <th>Currency</th>
+            <th>Note</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% if cash_flows %}
+            {% for cash_flow in cash_flows %}
+            <tr>
+              <td>{{ cash_flow.flow_date }}</td>
+              <td>{{ cash_flow.flow_type.value }}</td>
+              <td>{{ cash_flow.amount }}</td>
+              <td>{{ cash_flow.currency }}</td>
+              <td>{{ cash_flow.note or "" }}</td>
+            </tr>
+            {% endfor %}
+          {% else %}
+            <tr>
+              <td colspan="5" class="py-8 text-center text-sm terminal-muted">No cash flows recorded yet.</td>
+            </tr>
+          {% endif %}
+        </tbody>
+      </table>
+    </div>
+  </article>
+</section>
+{% endblock %}
+
